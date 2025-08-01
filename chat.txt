@@ -1,0 +1,2 @@
+User: what is this disease?
+AI: The disease in question is Stage III Non-Small Cell Lung Cancer (NSCLC). The patient, John Doe, has a 4.5 cm mass in the upper lobe of the left lung with evidence of lymph node involvement, and biopsy results confirm the presence of adenocarcinoma.

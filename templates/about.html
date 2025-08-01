@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us</title>
+    <style>
+      body {
+        font-family: "Grandstander", cursive;
+        margin: 0;
+        padding: 0;
+        background-color: #002d2e;
+        color: #fff;
+      }
+
+      .navbar {
+        background-color: rgba(255, 255, 255, 0.05);
+        padding: 20px 30px;
+        text-align: left;
+      }
+
+      .logo {
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 32px;
+        font-weight: 700;
+        padding-left: 50px;
+        letter-spacing: 1px;
+      }
+
+      .fa-solid {
+        padding-right: 10px;
+      }
+
+      .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px;
+      }
+
+      .about-content {
+        flex: 1;
+        max-width: 50%;
+        position: relative;
+      }
+
+      #floating-box {
+        font-size: 20px;
+        line-height: 33px;
+        padding: 30px;
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 15px;
+        border: 2px solid #00e673;
+        opacity: 0;
+        transform: translateY(100%);
+        transition: all 1s ease-out;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      #floating-box.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .about-content h2 {
+        color: #00e673;
+        font-size: 35px;
+        margin-bottom: 20px;
+      }
+
+      .about-image img {
+        height: 80vh;
+        border-radius: 8px;
+        display: block;
+        margin-left: auto;
+        max-width: 50vw;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="/"
+        ><i class="fa-solid fa-lungs"></i> OncoQure</a
+      >
+    </nav>
+
+    <div class="container">
+      <div class="about-content">
+        <h2>About Us</h2>
+        <div id="floating-box">
+          At OncoQure, we are committed to transforming cancer diagnostics and
+          treatment through cutting-edge AI-powered healthcare solutions. Our
+          platform leverages advanced machine learning algorithms to assist
+          doctors in early cancer detection, ensuring accurate and timely
+          diagnoses. By integrating predictive analytics and personalized
+          treatment recommendations, we empower both healthcare professionals
+          and patients to make informed decisions. Our mission is to make
+          high-quality, data-driven cancer care accessible to everyone, reducing
+          diagnostic delays and improving patient outcomes. With innovation at
+          our core, we strive to revolutionize the future of oncology and create
+          a world where early detection saves lives.
+        </div>
+      </div>
+      <div class="about-image">
+        <img
+          src="{{ url_for('static', filename='images/about.png') }}"
+          alt="About Us"
+        />
+      </div>
+    </div>
+
+    <script>
+      // Ensure the script runs even if DOM is already loaded
+      function initAnimation() {
+        const floatingBox = document.getElementById("floating-box");
+
+        // Force reflow to ensure transition works
+        void floatingBox.offsetWidth;
+
+        // Add show class to trigger animation
+        floatingBox.classList.add("show");
+      }
+
+      // Run on DOMContentLoaded and as a fallback
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAnimation);
+      } else {
+        initAnimation();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#007173" />
+    <title>OncoQure</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Sora:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Grandstander", cursive;
+      }
+
+      body {
+        background-color: #002d2e;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        font-family: "Grandstander", cursive;
+      }
+
+      .whole-web {
+        font-family: "Grandstander", cursive;
+        height: 100vh;
+      }
+
+      .navbar {
+        width: 100%;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.05);
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        color: #ffffff;
+        height: 12vh;
+      }
+
+      .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+
+      .logo {
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 32px;
+        font-weight: 700;
+        padding-left: 50px;
+        letter-spacing: 1px;
+      }
+
+      .fa-solid {
+        padding-right: 10px;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 40px;
+      }
+
+      .nav-links li {
+        display: inline;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #00e673;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 15px;
+        padding-right: 50px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        padding: 12px 20px;
+        border-radius: 5px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        gap: 15px;
+      }
+
+      .btn-primary {
+        background: transparent;
+        background: #ffffff;
+        color: #002d2e;
+      }
+
+      .btn-primary:hover {
+        background: transparent;
+        color: white;
+      }
+
+      .btn-secondary {
+        background: #00e673;
+        color: #002d2e;
+        border: 2px solid #00e673;
+      }
+
+      .btn-secondary:hover {
+        background: transparent;
+        color: #ffffff;
+      }
+
+      .hero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0px 100px;
+        height: 100vh;
+        padding-top: 60px;
+      }
+
+      .hero-content {
+        max-width: 50%;
+        color: #ffffff;
+        text-align: left;
+      }
+
+      .hero-content h1 {
+        font-size: 48px;
+        font-weight: 700;
+        padding-bottom: 20px;
+        line-height: 1.3;
+      }
+
+      .hero-content h1 strong {
+        font-weight: 800;
+        color: #00e673;
+      }
+
+      .hero-content p {
+        font-size: 20px;
+        margin: 20px 0;
+        line-height: 28px;
+        padding-bottom: 30px;
+      }
+
+      .hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero-image img {
+        width: 450px;
+        height: auto;
+        transition: transform 0.3s ease;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .hero {
+          flex-direction: column;
+          text-align: left;
+        }
+
+        .hero-content {
+          max-width: 100%;
+        }
+
+        .hero-image {
+          order: -1;
+          margin-bottom: 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero-content h1 {
+          font-size: 36px;
+        }
+
+        .hero-content p {
+          font-size: 18px;
+        }
+
+        .hero-image img {
+          width: 80%;
+          max-width: 400px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-content h1 {
+          font-size: 30px;
+        }
+
+        .hero-content p {
+          font-size: 16px;
+        }
+
+        .hero-image img {
+          width: 100%;
+          max-width: 350px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="whole-web">
+      <nav class="navbar">
+        <div class="container">
+          <a class="logo" href="index.html"
+            ><i class="fa-solid fa-lungs"></i> OncoQure</a
+          >
+          <ul class="nav-links">
+            <li><a href="/doctor/about">About Us</a></li>
+            <li><a href="/doctor/services">Services</a></li>
+            <li><a href="/doctor/blog">Blog</a></li>
+            <li><a href="/doctor/contact">Contact</a></li>
+          </ul>
+          <div class="btn-group">
+            <a href="/signup/doctor" class="btn-primary">Sign in as Doctor</a>
+            <a href="/signup/user" class="btn-secondary">Sign in as User</a>
+          </div>
+        </div>
+      </nav>
+      <section class="hero">
+        <div class="hero-content">
+          <h1>
+            We're <strong>determined</strong> for <br />Your
+            <strong>better life.</strong>
+          </h1>
+          <p>
+            Smarter Diagnosis – Your Health, Our Innovation!<br />Committed to
+            Your Health, Every Moment. Get the Care You Need, Anytime, Anywhere.
+          </p>
+          <a href="/signup/user" class="btn-primary"
+            >Get Started <i class="fa-solid fa-rocket"></i
+          ></a>
+        </div>
+        <div class="hero-image">
+          <img
+            src="{{ url_for('static', filename='images/Lungs-amico.png') }}"
+            alt="main"
+          />
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

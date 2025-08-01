@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lung Tumor Detection & Treatment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander&display=swap" />
+    <style>
+          * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Grandstander", cursive;
+        }
+    
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #ffffff;
+            color: #002d2e;
+        }
+    
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    
+        .navbar {
+            background-color: #012828;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    
+        .navbar-brand {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+    
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+            margin-right: 1rem;
+        }
+    
+        .back-btn:hover {
+            background: #00e673;
+            color: white;
+        }
+    
+        .header {
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #012828;
+        }
+    
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid #00e673;
+            margin-bottom: 2rem;
+        }
+    
+        .nav-tabs .nav-link {
+            color: #012828;
+            border: none;
+            padding: 1rem 2rem;
+            margin: 0 0.5rem;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+    
+        .nav-tabs .nav-link:hover {
+            color: #00e673;
+            border: none;
+        }
+    
+        .nav-tabs .nav-link.active {
+            color: #00e673;
+            background: none;
+            border: none;
+            border-bottom: 3px solid #00e673;
+        }
+    
+        .tab-content {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 1rem;
+        }
+    
+        .btn-primary {
+            background-color: #00e673;
+            border: none;
+            padding: 10px 20px;
+            margin: 0.5rem;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+    
+        .btn-primary:hover {
+            background-color: #00b85d;
+        }
+    
+        .form-control {
+            border: 1px solid #00e673;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 0.5rem 0;
+        }
+    
+        .form-control:focus {
+            border-color: #00b85d;
+            box-shadow: 0 0 0 0.2rem rgba(0, 230, 115, 0.25);
+        }
+    
+        .tumor-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1.5rem auto;
+            border: 2px solid #00e673;
+            display: block;
+        }
+    
+        .treatment-plan, .data-card {
+            background-color: #ffffff;
+            border: 1px solid #00e673;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+    
+        .badge {
+            background-color: #00e673;
+            color: #012828;
+            margin: 0.2rem;
+        }
+    
+        .badge.bg-danger {
+            background-color: #e60023 !important;
+        }
+    
+        .badge.bg-success {
+            background-color: #00e673 !important;
+        }
+    
+        .badge.bg-secondary {
+            background-color: #00e000 !important;
+        }
+    
+        .alert {
+            border: none;
+            border-radius: 8px;
+            background-color: #fff3cd;
+            color: #856404;
+            margin: 1rem 0;
+        }
+    
+        .alert-warning {
+            border-left: 4px solid #ffc107;
+        }
+    
+        .form-check-input:checked {
+            background-color: #00e673;
+            border-color: #00e673;
+        }
+    
+        .form-select:focus {
+            border-color: #00e673;
+            box-shadow: 0 0 0 0.2rem rgba(0, 230, 115, 0.25);
+        }
+    
+        .form-text, .text-muted, .lead {
+            color: #012828;
+        }
+    
+        footer {
+            background: #012828;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/doctor">
+                <i class="fa-solid fa-lungs"></i> OncoQure
+            </a>
+            <a href="/doctor" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>🫁 Lung Tumor Detection & Treatment Plan Predictor</h1>
+            <p class="lead">Upload a CT scan image to analyze the tumor and generate a personalized treatment report.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link {% if not active_tab or active_tab == 'upload' %}active{% endif %}" 
+                        id="upload-tab" 
+                        data-bs-toggle="tab" 
+                        data-bs-target="#upload" 
+                        type="button" 
+                        role="tab">Upload CT</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link {% if active_tab == 'analysis' %}active{% endif %}" 
+                        id="analysis-tab" 
+                        data-bs-toggle="tab" 
+                        data-bs-target="#analysis" 
+                        type="button" 
+                        role="tab">Analysis</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link {% if active_tab == 'treatment' %}active{% endif %}" 
+                        id="treatment-tab" 
+                        data-bs-toggle="tab" 
+                        data-bs-target="#treatment" 
+                        type="button" 
+                        role="tab">Treatment</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link {% if active_tab == 'results' %}active{% endif %}" 
+                        id="results-tab" 
+                        data-bs-toggle="tab" 
+                        data-bs-target="#results" 
+                        type="button" 
+                        role="tab">Results</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="myTabContent">
+            <!-- Upload Tab -->
+            <div class="tab-pane fade {% if not active_tab or active_tab == 'upload' %}show active{% endif %}" 
+                 id="upload" 
+                 role="tabpanel">
+                <div class="mt-4">
+                    <h2 class="h4 mb-3">🖼️ Upload Lung CT Image</h2>
+                    <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <input class="form-control" type="file" id="ct_image" name="ct_image" accept=".jpg,.jpeg,.png" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">🔍 Analyze Tumor</button>
+                        </div>
+                    </form>
+                    <p class="text-muted mt-3">Please upload a clear CT scan image for accurate analysis</p>
+                </div>
+            </div>
+
+            <!-- Analysis Tab -->
+            <div class="tab-pane fade {% if active_tab == 'analysis' %}show active{% endif %}" 
+                 id="analysis" 
+                 role="tabpanel">
+                <div class="mt-4">
+                    <h2 class="h4 mb-3">📊 Tumor Analysis Results</h2>
+                    {% if tumor %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="{{ url_for('uploaded_file', filename=annotated_image) }}" alt="Annotated CT Scan" class="tumor-image">
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="h5">📊 Tumor Analysis</h3>
+                            <div class="json-display">
+                                {% for key, value in tumor.items() %}
+                                "{{ key }}": "{{ value }}",
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-primary" onclick="document.getElementById('treatment-tab').click()">🧬 Proceed to Treatment Planning</button>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">Please upload and analyze a CT scan first</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Treatment Tab -->
+            <div class="tab-pane fade {% if active_tab == 'treatment' %}show active{% endif %}" 
+                 id="treatment" 
+                 role="tabpanel">
+                <div class="mt-4">
+                    <h2 class="h4 mb-3">🧬 Treatment Planning</h2>
+                    {% if tumor %}
+                    <form action="{{ url_for('treatment') }}" method="post" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <h3 class="h5">📑 Upload Biomarker Report</h3>
+                            <div class="mb-3">
+                                <input class="form-control" type="file" id="biomarker_pdf" name="biomarker_pdf" accept=".pdf" required>
+                                <div class="form-text">Please upload your biomarker test report in PDF format</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h3 class="h5">📋 Cancer Details</h3>
+                            <div class="mb-3">
+                                <label for="cancer_type" class="form-label">Cancer Type</label>
+                                <select class="form-select" id="cancer_type" name="cancer_type" required>
+                                    <option value="" selected disabled>Select cancer type</option>
+                                    <option value="Non-Small Cell Lung Cancer">Non-Small Cell Lung Cancer</option>
+                                    <option value="Small Cell Lung Cancer">Small Cell Lung Cancer</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Chronic Conditions</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="None" id="condition_none" name="chronic_conditions">
+                                    <label class="form-check-label" for="condition_none">None</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="COPD" id="condition_copd" name="chronic_conditions">
+                                    <label class="form-check-label" for="condition_copd">COPD</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Cardiovascular Disease (CVD)" id="condition_cvd" name="chronic_conditions">
+                                    <label class="form-check-label" for="condition_cvd">Cardiovascular Disease (CVD)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Kidney Disease" id="condition_kidney" name="chronic_conditions">
+                                    <label class="form-check-label" for="condition_kidney">Kidney Disease</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Liver disease" id="condition_liver" name="chronic_conditions">
+                                    <label class="form-check-label" for="condition_liver">Liver disease</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Autoimmune disorders" id="condition_autoimmune" name="chronic_conditions">
+                                    <label class="form-check-label" for="condition_autoimmune">Autoimmune disorders</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">💊 Generate Treatment Plan</button>
+                        </div>
+                    </form>
+                    {% else %}
+                    <p class="text-muted">Please upload and analyze a CT scan first</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Results Tab -->
+            <div class="tab-pane fade {% if active_tab == 'results' %}show active{% endif %}" 
+                 id="results" 
+                 role="tabpanel">
+                <div class="mt-4">
+                    <h2 class="h4 mb-3">💊 Treatment Plan Results</h2>
+                    {% if treatment_plan %}
+                    <div class="mb-4">
+                        <h3 class="h5">💊 Recommended Treatment Plan</h3>
+                        <div class="treatment-plan">
+                            <h4 class="h6">{{ treatment_plan }}</h4>
+                        </div>
+                        <a href="{{ url_for('download_report') }}" class="btn btn-primary">📥 Download Full Report (DOCX)</a>
+                    </div>
+
+                    <div class="mb-4">
+                        <h3 class="h5">📄 Medical Summary</h3>
+                        <div class="summary-text">
+                            {{ summary | safe }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h3 class="h5">📊 Tumor Analysis</h3>
+                            <div class="data-card">
+                                <ul class="list-group list-group-flush">
+                                    {% for key, value in tumor.items() %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span>{{ key | replace('_', ' ') | title }}</span>
+                                        <span class="badge bg-primary rounded-pill">{{ value }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="h5">🧬 Biomarkers</h3>
+                            <div class="data-card">
+                                <ul class="list-group list-group-flush">
+                                    {% for key, value in biomarkers.items() %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span>{{ key }}</span>
+                                        <span class="badge {% if value == 'Positive' %}bg-danger{% else %}bg-success{% endif %} rounded-pill">{{ value }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h3 class="h5">👤 Patient Information</h3>
+                        <div class="data-card">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>Cancer Type</span>
+                                    <span class="badge bg-secondary rounded-pill">{{ cancer_type }}</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>Chronic Conditions</span>
+                                    <span class="badge bg-secondary rounded-pill">{{ chronic_conditions | join(', ') }}</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h3 class="h5">🖼️ Tumor Detection Image</h3>
+                        <img src="{{ url_for('uploaded_file', filename=annotated_image) }}" alt="Annotated CT Scan" class="tumor-image">
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-secondary" onclick="document.getElementById('upload-tab').click()">⬅️ Start New Analysis</button>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">Please complete the treatment planning first</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Handle chronic conditions checkboxes
+        document.getElementById('condition_none').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('input[name="chronic_conditions"]');
+            if (this.checked) {
+                for (const checkbox of checkboxes) {
+                    if (checkbox.id !== 'condition_none') {
+                        checkbox.checked = false;
+                    }
+                }
+            }
+        });
+
+        const otherCheckboxes = document.querySelectorAll('input[name="chronic_conditions"]:not(#condition_none)');
+        for (const checkbox of otherCheckboxes) {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    document.getElementById('condition_none').checked = false;
+                }
+            });
+        }
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const checkboxes = document.querySelectorAll('input[name="chronic_conditions"]:checked');
+            if (checkboxes.length === 0) {
+                e.preventDefault();
+                alert('Please select at least one chronic condition');
+            }
+        });
+
+        // Auto-switch to Analysis tab after CT image form submission
+        document.querySelector('form[action="{{ url_for('analyze') }}"]').addEventListener('submit', function() {
+            if (document.getElementById('analysis-tab')) {
+                document.getElementById('analysis-tab').click();
+            }
+        });
+
+        // Auto-switch to Results tab after treatment form submission
+        document.querySelector('form[action="{{ url_for('treatment') }}"]').addEventListener('submit', function() {
+            if (document.getElementById('results-tab')) {
+                document.getElementById('results-tab').click();
+            }
+        });
+    </script>
+</body>
+</html>

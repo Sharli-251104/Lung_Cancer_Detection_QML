@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🩺 Lung Cancer Q&A Chatbot</title>
+    <style>
+
+
+    </style>
+</head>
+<body>
+<div class="llm-container">
+    <h1>🩺 Lung Cancer Report Q&A Chatbot</h1>
+    <div class="llm-form">
+        <form id="upload-form">
+            <label>📄 Upload Lung Cancer Report (.docx):</label><br><br>
+            <input type="file" name="doc" accept=".docx" required>
+            <button type="submit">Upload</button>
+        </form>
+    </div>    
+    <br><hr><br>
+
+    <h2>📝 Report Summary</h2>
+    <div id="summary-container">No summary yet. Upload a report to get started.</div>
+    
+    <br><hr><br>
+    
+    <div id="chat-box"></div>
+    
+    <form id="chat-form" style="display: none;">
+        <textarea id="question" placeholder="Ask a question based on the uploaded report..." rows="3" style="width: 100%;" required></textarea><br>
+        <button type="submit">Ask</button>
+    </form>
+    
+    <a href="/download-chat" class="download-btn" style="display:none;" id="download-btn">📥 Download Chat</a>
+</div>
+
+
+<script>
+document.getElementById('upload-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const response = await fetch('/upload', {
+        method: 'POST',
+        body: formData
+    });
+    const data = await response.json();
+    if (data.success) {
+        alert("✅ File uploaded! You can now ask questions.");
+        document.getElementById('chat-form').style.display = 'block';
+        document.getElementById('download-btn').style.display = 'inline-block';
+        document.getElementById('chat-box').innerHTML = '';
+
+        // Fetch and type out the summary
+        const summaryRes = await fetch('/summary');
+        const summaryData = await summaryRes.json();
+        typeText(summaryData.summary);
+    }
+});
+
+function typeText(text) {
+    const container = document.getElementById('summary-container');
+    container.innerHTML = '';
+    let i = 0;
+    function type() {
+        if (i < text.length) {
+            container.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 25);
+        }
+    }
+    type();
+}
+
+document.getElementById('chat-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const question = document.getElementById('question').value;
+    if (!question.trim()) return;
+
+    const chatBox = document.getElementById('chat-box');
+    const userEntry = `<div class="chat-entry"><strong>User:</strong> ${question}</div>`;
+    chatBox.innerHTML += userEntry;
+
+    const response = await fetch('/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+    });
+    const data = await response.json();
+    const aiEntry = `<div class="chat-entry"><strong>AI:</strong> ${data.answer}</div>`;
+    chatBox.innerHTML += aiEntry;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+    document.getElementById('question').value = '';
+});
+</script>
+
+</body>
+</html>

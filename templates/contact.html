@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Grandstander&display=swap");
+
+      body {
+        font-family: "Grandstander", cursive;
+        margin: 0;
+        padding: 0;
+        background-color: #002d2e;
+        color: #fff;
+      }
+
+      .navbar {
+        background-color: rgba(255, 255, 255, 0.05);
+        padding: 10px;
+        text-align: left;
+      }
+
+      .logo {
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 32px;
+        font-weight: 700;
+        padding-left: 50px;
+        letter-spacing: 1px;
+      }
+
+      .fa-solid {
+        padding-right: 10px;
+      }
+
+      /* Centered and Reduced Container */
+      .contact-container {
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        padding: 10px;
+        max-width: 1000px; /* Reduced width */
+        margin: 50px auto; /* Centered with space around */
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .contact-form,
+      .contact-info {
+        flex: 1;
+        padding: 20px; /* Reduced padding */
+        border-radius: 8px;
+      }
+
+      .contact-form {
+        background-color: rgba(5, 228, 116, 0.043);
+        max-width: 95%;
+        margin-right: 10px; /* Added gap between form and contact info */
+      }
+
+      .contact-info {
+        background-color: #00e673;
+        color: #002d2e;
+        max-width: 95%;
+        margin-left: 10px; /* Alternative: Adds space from the left */
+      }
+
+      .contact-form h2 {
+        color: #00e673;
+        font-size: 28px;
+      }
+
+      .contact-form label {
+        display: block;
+        font-size: 16px;
+        margin-top: 10px;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 90%;
+        padding: 10px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 5px;
+      }
+
+      .contact-form textarea {
+        height: 100px;
+        resize: none;
+      }
+
+      .send-btn {
+        width: 95%;
+        background-color: #00e673;
+        color: black;
+        font-size: 18px;
+        border: none;
+        padding: 10px;
+        margin-top: 15px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      .send-btn:hover {
+        background-color: #00b65c;
+      }
+
+      .contact-info {
+        background-color: #00e673;
+        color: #002d2e;
+        max-width: 40%;
+      }
+
+      /* Contact Image */
+      .contact-image {
+        width: 100%;
+        height: 60%; /* Adjust size */
+        max-width: 450px; /* Prevents oversized images */
+        margin-bottom: 10px;
+      }
+
+      .contact-info h2 {
+        font-size: 28px;
+      }
+
+      .contact-info p {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="/"
+        ><i class="fa-solid fa-lungs"></i> OncoQure</a
+      >
+    </nav>
+
+    <div class="contact-container">
+      <div class="contact-form">
+        <h2>Connect with Us</h2>
+        <form>
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Enter your Name" required />
+
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your mail"
+            required
+          />
+
+          <label for="phone">Phone</label>
+          <input
+            type="tel"
+            id="phone"
+            placeholder="Enter your Number"
+            required
+          />
+
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Product Demo" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Your Message" required></textarea>
+
+          <button type="submit" class="send-btn">SEND</button>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <img
+          src="{{ url_for('static', filename='images/contact.png') }}"
+          alt="Contact Us Image"
+          class="contact-image"
+        />
+        <h2>Reach Us Out</h2>
+        <p><strong>Email:</strong> contactus@oncoqure.com</p>
+        <p><strong>Phone:</strong> 0413-220220</p>
+        <p>
+          <strong>Address:</strong> No.212, Ground Floor, Onco Road, Qure
+          Street, Madagadipet, Puducherry - 605107
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

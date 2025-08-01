@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: "Grandstander", cursive;
+        margin: 0;
+        padding: 0;
+        background-color: #002d2e;
+        color: #fff;
+      }
+
+      .navbar {
+        background-color: rgba(255, 255, 255, 0.05);
+        padding: 10px;
+        text-align: left;
+      }
+
+      .logo {
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 32px;
+        font-weight: 700;
+        padding-left: 50px;
+        letter-spacing: 1px;
+      }
+
+      .fa-solid {
+        padding-right: 10px;
+      }
+
+      .container {
+        text-align: center;
+        padding: 30px;
+      }
+
+      .section-title {
+        color: #00e673;
+        font-size: 35px;
+        margin-bottom: 20px;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .service-card {
+        background-color: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .service-card:hover {
+        transform: scale(1.05);
+      }
+
+      .service-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .service-card h3 {
+        color: #00e673;
+        font-size: 22px;
+        margin: 15px 0 10px;
+      }
+
+      .service-card p {
+        font-size: 18px;
+        line-height: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="/"
+        ><i class="fa-solid fa-lungs"></i> OncoQure</a
+      >
+    </nav>
+
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <img
+            src="{{ url_for('static', filename='images/quantum.png') }}"
+            alt="Service 1"
+          />
+          <h3>Quantum-Powered Diagnostics</h3>
+          <p>
+            Utilizing quantum machine learning to enhance early cancer
+            detection.
+          </p>
+        </div>
+        <div class="service-card">
+          <img
+            src="{{ url_for('static', filename='images/report.png') }}"
+            alt="Service 2"
+          />
+          <h3>Smart Report Summarization</h3>
+          <p>
+            AI summarizes complex medical reports into easy-to-understand
+            insights, helping both doctors and patients interpret health data
+            quickly.
+          </p>
+        </div>
+        <div class="service-card">
+          <img
+            src="{{ url_for('static', filename='images/predictive.png') }}"
+            alt="Service 3"
+          />
+          <h3>Predictive Analytics</h3>
+          <p>
+            Helping doctors anticipate health risks and improve patient care.
+          </p>
+        </div>
+        <div class="service-card">
+          <img
+            src="{{ url_for('static', filename='images/dashboard.png') }}"
+            alt="Service 4"
+          />
+          <h3>Patient Health Monitoring Dashboard</h3>
+          <p>Providing a real-time dashboard for tracking patient progress.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

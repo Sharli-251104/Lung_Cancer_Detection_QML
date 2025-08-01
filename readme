@@ -1,0 +1,118 @@
+🧠 QUANTUM-LUNGCARE AI APPLICATION
+
+A web-based AI-powered diagnostic assistant for lung cancer prediction and medical document summarization. This hybrid system combines classical machine learning, quantum neural networks (QNN), and large language models (LLMs) to enhance early disease prediction and medical document interaction.
+
+---
+
+🚀 FEATURES
+
+- 🧪 Lung Cancer Prediction using a Quantum Neural Network (QNN) integrated with PyTorch and PennyLane.
+- 📄 Medical Report Summarization using Cohere's `summarize-xlarge` model.
+- 💬 Interactive Chat with LLM (Cohere) over uploaded medical `.docx` documents.
+- 📥 Chat History Download for doctor-patient reference.
+- 📈 PCA & Scaler Integration for dimensionality reduction and data preprocessing.
+- 🧠 Explainable AI: AI-generated user-friendly HTML explanations for predictions.
+- 👨‍⚕️ Dedicated Dashboards for Doctors and Users.
+- 📝 Doctor & User Signups, Blogs, Services, and Contact sections.
+
+---
+
+🛠️ TECHNOLOGIES USED
+
+| TECHNOLOGY       | PURPOSE                                       |
+|------------------|-----------------------------------------------|
+| Flask            | Backend web framework                         |
+| HTML/CSS/JS      | Frontend UI rendering                         |
+| Cohere API       | Summarization & Chat-based LLM interaction    |
+| PyTorch          | Neural network implementation                 |
+| PennyLane        | Quantum circuit and QNN modeling              |
+| Scikit-learn     | Data preprocessing (Scaler, PCA)              |
+| python-docx      | Reading `.docx` files                         |
+| Joblib           | Model and transformer serialization           |
+
+---
+
+📁 PROJECT STRUCTURE
+├── app.py                         # Flask application with routes and logic
+├── scaler.pkl                     # Saved StandardScaler
+├── pca.pkl                        # Saved PCA model
+├── model_state.pth                # Trained Hybrid QNN model
+├── ml model(treatment suggestion).ipynb   # Machine learning notebook for treatment suggestions
+├── dl model.ipynb                         # Deep learning model notebook
+├── earlyfinalqml.ipynb                   # Final QML notebook for early indicator detection
+├── treatment dataset.csv                 # CSV file with treatment data
+├── early indicator datset.csv            # CSV file with early indicators
+├── lung datset/                  # Folder containing lung-related dataset
+│
+├── templates/
+│   ├── index.html
+│   ├── llm.html
+│   ├── dashboard.html
+│   ├── Doc_dashboard.html
+│   ├── Doc_signup.html
+│   ├── User_signup.html
+│   └── ... # Additional doctor and site pages
+│
+├── static/
+│
+├── chat.txt                       # Downloadable chat history
+
+---
+
+⚙️ SETUP INSTRUCTIONS
+
+1. Clone the Repository:
+https://github.com/Sharli-251104/OncoQure_Unisys
+
+
+2. (Optional) Create a Virtual Environment:
+
+
+
+3. Install Required Dependencies:
+pip install -r requirements.txt
+
+
+4. Set Your Cohere API Key:
+
+In `app.py`, replace:
+co = cohere.Client("YOUR_API_KEY_HERE")
+
+
+5. Run the Flask Application:
+
+
+App will be accessible at: `http://127.0.0.1:5000/`
+
+---
+
+🧪 HOW TO USE
+
+👉 LUNG CANCER PREDICTION  
+- Navigate to `/doctor`  
+- Fill out the prediction form  
+- Submit to view prediction + AI-generated explanation  
+
+👉 MEDICAL DOCUMENT SUMMARIZATION & CHAT  
+- Go to `/llm`  
+- Upload a `.docx` file  
+- View the summarized content  
+- Interact with the chat AI using the input field  
+- Download chat history using the provided button  
+
+---
+
+
+
+🙌 ACKNOWLEDGMENTS
+
+- Cohere AI — https://cohere.ai/  
+- PennyLane Quantum — https://pennylane.ai/  
+- PyTorch — https://pytorch.org/  
+- Flask — https://flask.palletsprojects.com/
+
+For queries or collaborations, reach out at:  
+📧 keerthanaradjendirane@gmail.com
+📧 sharlisofficial@gmail.com
+📧 ramyamanda555@gmail.com
+📧 bhumikumar.off@gmail.com

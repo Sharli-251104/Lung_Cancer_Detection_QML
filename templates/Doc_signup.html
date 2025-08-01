@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <title>Doctor Sign Up</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Grandstander", cursive;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(90deg, #e2e2e2, #70eaad);
+        overflow-y: auto;
+      }
+
+      .container {
+        position: relative;
+        width: 850px;
+        height: 550px;
+        background: #fff;
+        border-radius: 30px;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+        margin: 20px;
+        overflow: hidden;
+      }
+
+      .form-box {
+        position: absolute;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        padding: 40px;
+        z-index: 1;
+        transition: 0.6s ease-in-out 1.2s, visibility 0s 1s;
+        overflow-y: auto;
+      }
+
+      .container.active .form-box {
+        right: 50%;
+      }
+
+      .form-box.register {
+        visibility: hidden;
+        padding: 40px;
+        padding-top: 40px;
+      }
+
+      .form-box.register h1 {
+        margin-top: 120px;
+        font-size: 34px;
+      }
+
+      .container.active .form-box.register {
+        visibility: visible;
+      }
+
+      form {
+        width: 100%;
+      }
+
+      .container h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+      }
+
+      .input-box {
+        position: relative;
+        margin: 20px 0;
+      }
+
+      .input-box input,
+      .input-box select {
+        width: 100%;
+        padding: 13px;
+        background: #eee;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .input-box input::placeholder {
+        color: #888;
+        font-weight: 400;
+      }
+
+      .input-box i {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        color: #888;
+      }
+
+      .input-box select {
+        appearance: none;
+        padding-right: 40px;
+      }
+
+      .input-box select:focus {
+        background: #ddd;
+      }
+
+      .forgot-link {
+        margin: -15px 0 15px;
+      }
+
+      .forgot-link a {
+        font-size: 14.5px;
+        color: #333;
+        text-decoration: none;
+      }
+
+      .btn {
+        width: 100%;
+        height: 48px;
+        background: #00e673;
+        color: #ffffff;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .container p {
+        font-size: 14.5px;
+        margin: 15px 0;
+      }
+
+      .social-icons {
+        display: flex;
+        justify-content: center;
+      }
+
+      .social-icons a {
+        display: inline-flex;
+        padding: 10px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        font-size: 24px;
+        color: #333;
+        text-decoration: none;
+        margin: 0 8px;
+      }
+
+      .toggle-box {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+
+      .toggle-box::before {
+        content: "";
+        position: absolute;
+        left: -250%;
+        width: 300%;
+        height: 100%;
+        background: #024a4b;
+        border-radius: 150px;
+        z-index: 2;
+        transition: 1.8s ease-in-out;
+      }
+
+      .container.active .toggle-box::before {
+        left: 50%;
+      }
+
+      .toggle-panel {
+        position: absolute;
+        width: 50%;
+        height: 100%;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 2;
+        transition: 0.6s ease-in-out;
+      }
+
+      .toggle-panel.toggle-left {
+        left: 0;
+        transition-delay: 1.2s;
+      }
+
+      .container.active .toggle-panel.toggle-left {
+        left: -50%;
+        transition-delay: 0.6s;
+      }
+
+      .toggle-panel.toggle-right {
+        right: -50%;
+        transition-delay: 0.6s;
+      }
+
+      .container.active .toggle-panel.toggle-right {
+        right: 0;
+        transition-delay: 1.2s;
+      }
+
+      .toggle-panel p {
+        margin-bottom: 20px;
+      }
+
+      .toggle-panel .btn {
+        width: 160px;
+        height: 46px;
+        background: transparent;
+        border: 2px solid #fff;
+      }
+
+      /* Responsive Design */
+      @media screen and (max-width: 650px) {
+        .container {
+          height: calc(100vh - 40px);
+        }
+
+        .form-box {
+          bottom: 0;
+          width: 100%;
+          height: 70%;
+        }
+
+        .container.active .form-box {
+          right: 0;
+          bottom: 30%;
+        }
+
+        .toggle-box::before {
+          left: 0;
+          top: -270%;
+          width: 100%;
+          height: 300%;
+          border-radius: 20vw;
+        }
+
+        .container.active .toggle-box::before {
+          left: 0;
+          top: 70%;
+        }
+
+        .toggle-panel {
+          width: 100%;
+          height: 30%;
+        }
+
+        .toggle-panel.toggle-left {
+          top: 0;
+        }
+
+        .container.active .toggle-panel.toggle-left {
+          top: -30%;
+        }
+
+        .toggle-panel.toggle-right {
+          bottom: -30%;
+        }
+
+        .container.active .toggle-panel.toggle-right {
+          bottom: 0;
+        }
+      }
+
+      @media screen and (max-width: 400px) {
+        .form-box {
+          padding: 20px;
+        }
+
+        .toggle-panel h1 {
+          font-size: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="form-box login">
+        <form action="/doctor/login" method="post">
+          <h1>Doctor Login</h1>
+
+          <div class="input-box">
+            <input type="text" placeholder="License Number" name="LC" required />
+            <i class="bx bx-id-card"></i>
+          </div>
+
+          <div class="input-box">
+            <input type="text" placeholder="Username" name="user"required />
+            <i class="bx bxs-user"></i>
+          </div>
+
+          <div class="input-box">
+            <input type="password" placeholder="Password" name="pass" required />
+            <i class="bx bxs-lock-alt"></i>
+          </div>
+          {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div>
+      {% for category, message in messages %}
+        <p style="color:red;">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+          <div class="forgot-link">
+            <a href="#">Forgot password?</a>
+          </div>
+
+            <button type="submit" class="btn">Login</button>
+         
+
+          <p>or login with social platforms</p>
+
+          <div class="social-icons">
+            <a href="#"><i class="bx bxl-google"></i></a>
+            <a href="#"><i class="bx bxl-facebook"></i></a>
+            <a href="#"><i class="bx bxl-github"></i></a>
+            <a href="#"><i class="bx bxl-linkedin"></i></a>
+          </div>
+        </form>
+      </div>
+
+      <div class="form-box register">
+        <form action="/doctor/signup" method="post">
+          <h1>Doctor Registration</h1>
+
+          <div class="input-box">
+            <input type="text" placeholder="Username" name="us" required />
+            <i class="bx bxs-user"></i>
+          </div>
+
+          <div class="input-box">
+            <input type="email" placeholder="Email" name="email" required />
+            <i class="bx bxs-envelope"></i>
+          </div>
+
+          <div class="input-box">
+            <input type="password" placeholder="Password" name="pass" required />
+            <i class="bx bxs-lock-alt"></i>
+          </div>
+
+          <div class="input-box">
+            <input type="text" placeholder="License Number" name="License" required />
+            <i class="bx bx-id-card"></i>
+          </div>
+
+          <div class="input-box">
+            <input
+              type="text"
+              placeholder="Affiliation (Hospital/Clinic)"
+              required
+              name="aff"
+            />
+            <i class="bx bx-building"></i>
+          </div>
+
+          <div class="input-box">
+            <select required name="op">
+              <option value="" disabled selected>
+                Select Medical Specialization
+              </option>
+              <option value="Pulmonologist">Pulmonologist</option>
+              <option value="Oncologist">Oncologist</option>
+              <option value="Surgeon">Surgeon</option>
+              <option value="Radiologist">Radiologist</option>
+              <option value="Pathologist">Pathologist</option>
+            </select>
+            <i class="bx bxs-clinic"></i>
+          </div>
+
+          <button type="submit" class="btn">Register</button>
+
+          <p>or register with social platforms</p>
+
+          <div class="social-icons">
+            <a href="#"><i class="bx bxl-google"></i></a>
+            <a href="#"><i class="bx bxl-facebook"></i></a>
+            <a href="#"><i class="bx bxl-github"></i></a>
+            <a href="#"><i class="bx bxl-linkedin"></i></a>
+          </div>
+        </form>
+      </div>
+
+      <div class="toggle-box">
+        <div class="toggle-panel toggle-left">
+          <h1>Hello, Welcome!</h1>
+          <p>Don't have an account?</p>
+          <button class="btn register-btn">Register</button>
+        </div>
+        <div class="toggle-panel toggle-right">
+          <h1>Welcome Back!</h1>
+          <p>Already have an account?</p>
+          <button class="btn login-btn">Login</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const loginForm = document.querySelector(".login form");
+        const registerForm = document.querySelector(".register form");
+        const container = document.querySelector(".container");
+        const registerBtn = document.querySelector(".register-btn");
+        const loginBtn = document.querySelector(".login-btn");
+        registerBtn.addEventListener("click", () => {
+          container.classList.add("active");
+        });
+
+        loginBtn.addEventListener("click", () => {
+          container.classList.remove("active");
+        });
+
+        if (!localStorage.getItem("doctors")) {
+          localStorage.setItem("doctors", JSON.stringify([]));
+        }
+        // registerForm.addEventListener("submit", function (e) {
+        //   e.preventDefault();
+
+        //   const inputs = this.querySelectorAll("input");
+        //   const select = this.querySelector("select");
+
+        //   const username = inputs[0].value;
+        //   const email = inputs[1].value;
+        //   const password = inputs[2].value;
+        //   const licenseNumber = inputs[3].value;
+        //   const affiliation = inputs[4].value;
+        //   const specialization = select.value;
+
+        //   const doctors = JSON.parse(localStorage.getItem("doctors"));
+
+        //   const doctorExists = doctors.some(
+        //     (doctor) =>
+        //       doctor.licenseNumber === licenseNumber || doctor.email === email
+        //   );
+
+        //   doctors.push({
+        //     username,
+        //     email,
+        //     password,
+        //     licenseNumber,
+        //     affiliation,
+        //     specialization,
+        //   });
+        //   localStorage.setItem("doctors", JSON.stringify(doctors));
+
+        //   alert("Registration successful!");
+        //   container.classList.remove("active");
+        //   this.reset();
+        // });
+
+      //   loginForm.addEventListener("submit", function (e) {
+      //     e.preventDefault();
+      //     const inputs = this.querySelectorAll("input");
+
+      //     const licenseNumber = inputs[0].value;
+      //     const username = inputs[1].value;
+      //     const password = inputs[2].value;
+
+      //     const doctors = JSON.parse(localStorage.getItem("doctors"));
+      //     const doctor = doctors.find(
+      //       (doctor) =>
+      //         (doctor.licenseNumber === licenseNumber ||
+      //           doctor.username === username) &&
+      //         doctor.password === password
+      //     );
+
+      //     if (doctor) {
+      //       window.location.href = "/doctor";
+      //     } else {
+      //       alert("Invalid Details!");
+      //     }
+      //   });
+       });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Grandstander&display=swap"
+    />
+    <style>
+      /* Global Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Grandstander", cursive;
+      }
+
+      body {
+        display: flex;
+        height: 100vh;
+        background: #ffffff;
+        color: #002d2e;
+      }
+
+      .container {
+        display: flex;
+        width: 100%;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 20%;
+        height: 100vh;
+        background: #012828;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: left;
+        padding-top: 20px;
+        position: fixed;
+      }
+
+      .sidebar .logo {
+        font-size: 26px;
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-left: 20px;
+      }
+
+      .nav-links {
+        list-style: none;
+        width: 100%;
+        margin-top: 30px;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        transition: 0.3s;
+      }
+
+      .nav-links a i {
+        margin-right: 10px;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: #00e673;
+      }
+
+      /* Main Content */
+      .main-content {
+        margin-left: 25%;
+        width: 70%;
+        padding: 50px;
+        background: #ffffff;
+      }
+
+      /* Upload Section */
+      .upload-section {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 40px;
+        border-radius: 10px;
+        border: #00e673 solid 1px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .upload-section h2 {
+        color: #00e673;
+        margin-bottom: 10px;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .upload-section p {
+        color: #ccc;
+        margin-bottom: 20px;
+      }
+
+      #file-upload {
+        padding: 10px;
+        border: 1px solid #00e673;
+        border-radius: 5px;
+        display: block;
+        margin: 10px auto;
+        background: transparent;
+        color: white;
+      }
+
+      .upload-btn {
+        background: #00e673;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-top: 10px;
+        transition: 0.3s;
+      }
+
+      .upload-btn:hover {
+        background: #00b85d;
+      }
+
+     /* Manage Appointments Styling */
+.appointments-section {
+  padding: 30px 40px;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.appointment-card {
+  background-color: #fff;
+  border: 1px solid #00e673;
+  border-radius: 16px;
+  padding: 50px;
+  margin-bottom: 30px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.appointment-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.appointment-card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: #012828;
+}
+
+.appointment-card p {
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.appointment-card p strong {
+  color: #012828;
+}
+
+.appointment-card button {
+  margin-top: 20px;
+  margin-right: 12px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-accept {
+  background-color: #00e673;
+  color: white;
+}
+
+.btn-accept:hover {
+  background-color: #00b85d;
+}
+
+.btn-reject {
+  background-color: #e60023;
+  color: white;
+}
+
+.btn-reject:hover {
+  background-color: #b3001b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .appointments-section {
+    padding: 20px;
+  }
+
+  .appointment-card {
+    padding: 20px;
+  }
+
+  .nav-links a {
+    justify-content: center;
+  }
+}
+
+/* File Preview Styling */
+.file-preview {
+  margin-top: 20px;
+}
+
+.preview-image {
+  width: 100px;
+  height: auto;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  transition: transform 0.3s ease;
+}
+
+.preview-image:hover {
+  transform: scale(1.1);
+}
+
+.file-download {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.file-download:hover {
+  text-decoration: underline;
+}
+
+/* Modal Styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 80%;
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 45px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: #ff6666;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+      /* Dashboard */
+      .doc-container {
+        padding: 40px;
+        max-width: 1000px;
+        margin: auto;
+      }
+
+      .doc-container h1 {
+        color: #388e3c;
+        padding-bottom: 40px;
+      }
+      .doc-section {
+        background-color: #ffffff;
+        border-left: 6px solid #4caf50;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+      }
+
+      .doc-section h2 {
+        color: #388e3c;
+        margin-top: 0;
+      }
+
+      .doc-section p {
+        line-height: 1.6;
+        margin: 10px 0;
+      }
+
+      .doc-icon {
+        font-size: 20px;
+        color: #66bb6a;
+        margin-right: 10px;
+      }
+
+      .doc-section-title {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .doc-container {
+          padding: 20px;
+        }
+      }
+      .early-form-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 40px;
+  background: #f9fdf9;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(56, 142, 60, 0.1);
+  border-left: 6px solid #388e3c;
+  text-align: left;
+}
+
+.early-heading {
+  font-size: 30px;
+  font-weight: bold;
+  color: #388e3c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.early-heading i {
+  font-size: 36px;
+  color: #388e3c;
+}
+
+.early-form-group {
+  margin-bottom: 24px;
+}
+
+.early-label {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+.early-input,
+.early-submit {
+  width: 35%;
+  max-width: 300px;
+  min-width: 200px;
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1.5px solid #388e3c;
+  color: #388e3c;
+  background-color: #e8f5e9;
+  transition: 0.3s ease;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+.early-input:focus,
+.early-submit:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 6px rgba(56, 142, 60, 0.2);
+}
+
+.early-submit {
+  background-color: #388e3c;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 30%;
+  margin-top: 20px;
+}
+
+.early-submit:hover {
+  background-color: #2e7d32;
+}
+
+.early-result,
+.recommendation {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #000;
+  text-align: left;
+  max-width: 800px;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="sidebar">
+        <a class="logo" href="/"><i class="fa-solid fa-lungs"></i> OncoQure</a>
+        <ul class="nav-links">
+          <li>
+            <a href="#" class="nav-item" data-page="dashboard"
+              ><i class="fas fa-home"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="/doctor/detect" class="nav-item" data-page="upload"
+              ><i class="fas fa-wallet"></i> Upload CT Scan</a
+            >
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="indicator"
+              ><i class="fa-solid fa-stethoscope"></i> Early Indicators
+              Assesment</a
+            >
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="appointments"
+              ><i class="fa-solid fa-calendar-check"></i> Manage Appointments</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="main-content">
+        <div id="content">
+          <!-- <div class="upload-section">
+            <h2>Upload CT Scan</h2>
+            <p>Select your CT scan images for processing.</p>
+            <input type="file" id="file-upload" accept="image/*" multiple />
+            <button class="upload-btn">Upload</button>
+          </div> -->
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const navItems = document.querySelectorAll(".nav-item");
+        const content = document.getElementById("content");
+
+        // Load dashboard by default
+        loadDashboard();
+        document
+          .querySelector('[data-page="dashboard"]')
+          .classList.add("active");
+
+       // Appointment management functions
+function renderAppointments() {
+  const appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+
+  if (appointments.length === 0) {
+    content.innerHTML =
+      "<h2>Manage Appointments</h2><p>No appointments found.</p>";
+    return;
+  }
+
+  let appointmentHTML = `<h2>Manage Appointments</h2>`;
+
+  appointments.forEach((appt, index) => {
+    appointmentHTML += `
+      <div class="appointment-card" style="border: 1px solid #5ff5ab; margin: 10px; padding: 15px; border-radius: 10px;">
+        <strong>${appt.name}</strong><br>
+        <strong>Age:</strong> ${appt.age}<br>
+        <strong>Gender:</strong> ${appt.gender}<br>
+        <strong>Contact:</strong> ${appt.contact}<br>
+        <strong>Date:</strong> ${appt.date}<br>
+        <strong>Time:</strong> ${appt.time}<br>
+        <strong>Reason:</strong> ${appt.reason || "General Consultation"}<br><br>
+
+        <!-- CT Scan -->
+        <div class="file-preview-section" style="margin-bottom: 10px;">
+          <strong>CT Scan:</strong><br>
+          ${
+            appt.ctscan
+              ? `<img src="${appt.ctscan}" alt="CT Scan" style="width: 100px; height: auto; border-radius: 6px; margin-top: 5px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.1);" onclick="openModal('${appt.ctscan}')" />
+                 <br><a href="${appt.ctscan}" download="${appt.ctscan_filename || 'ctscan'}" style="color: #00b85d; text-decoration: underline;" target="_blank">Download CT Scan</a>`
+              : `<em>No CT Scan uploaded</em>`
+          }
+        </div>
+
+        <!-- Biomarker Report -->
+        <div class="file-preview-section">
+          <strong>Biomarker Report:</strong><br>
+          ${
+            appt.biomarker
+              ? `<a href="${appt.biomarker}" download="${appt.biomarker_filename || 'biomarker'}" style="color: #00b85d; text-decoration: underline;" target="_blank">Download/View Report</a>`
+              : `<em>No Biomarker Report uploaded</em>`
+          }
+        </div><br>
+
+        <button class="accept-btn" data-index="${index}" style="background: #00cc66; color: white; padding: 5px 10px; border: none; border-radius: 5px;">Accept</button>
+        <button class="reject-btn" data-index="${index}" style="background: #e60000; color: white; padding: 5px 10px; border: none; border-radius: 5px; margin-left: 5px;">Reject</button>
+      </div>
+    `;
+  });
+
+  content.innerHTML = appointmentHTML;
+
+  // Event handlers
+  document.querySelectorAll(".accept-btn, .reject-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const index = this.getAttribute("data-index");
+      const action = this.classList.contains("accept-btn")
+        ? "accepted"
+        : "rejected";
+      alert(`Appointment ${action}`);
+
+      appointments.splice(index, 1);
+      localStorage.setItem("appointments", JSON.stringify(appointments));
+      renderAppointments();
+    });
+  });
+}
+
+// Modal image preview function (place somewhere globally)
+function openModal(imageSrc) {
+  const modal = document.getElementById("imageModal");
+  const modalImage = document.getElementById("modalImage");
+  modalImage.src = imageSrc;
+  modal.style.display = "block";
+}
+
+function closeModal() {
+  const modal = document.getElementById("imageModal");
+  modal.style.display = "none";
+}
+
+// Dashboard
+        function loadDashboard() {
+          content.innerHTML = `
+            <div class="doc-container">
+                <h1>Welcome to OncoQure!</h1>
+                <div class="doc-section">
+                    <div class="doc-section-title">
+                        <i class="fas fa-upload doc-icon"></i>
+                        <h2>Upload CT Scan</h2>
+                    </div>
+                    <p><strong>Purpose:</strong> Enables doctors to upload and analyze patient CT scans using AI-assisted tools for faster diagnostic insights.</p>
+                    <p><strong>How to Use:</strong> Click on 'Upload CT Scan', select the patient from the list or enter their ID, and upload the CT scan image files. The system will process the scans, highlighting potential anomalies and offering preliminary AI-generated observations to support your diagnosis.</p>
+                </div>
+    
+                <div class="doc-section">
+                    <div class="doc-section-title">
+                        <i class="fa-solid fa-syringe doc-icon"></i>
+                        <h2>Treatment Suggestions</h2>
+                    </div>
+                    <p><strong>Purpose:</strong> Provides data-driven treatment plans based on the patient's diagnosis and current clinical guidelines.</p>
+                    <p><strong>How to Use:</strong> Navigate to the 'Treatment Suggestions' tab, choose a patient profile, confirm or input relevant diagnosis details, and receive customized treatment pathways.</p>
+                </div>
+    
+                <div class="doc-section">
+                    <div class="doc-section-title">
+                        <i class="fa-solid fa-stethoscope doc-icon"></i>
+                        <h2>Early Indicators Assessment</h2>
+                    </div>
+                    <p><strong>Purpose:</strong> View and interpret patients' responses from the Early Indicators tool to assist with early-stage detection and prevention.</p>
+                    <p><strong>How to Use:</strong> Select 'Early Indicators Assessment' to access a list of patients who have completed the assessment.</p>
+                </div>
+    
+                <div class="doc-section">
+                    <div class="doc-section-title">
+                        <i class="fa-solid fa-calendar-check doc-icon"></i>
+                        <h2>Manage Appointments</h2>
+                    </div>
+                    <p><strong>Purpose:</strong> Streamline your consultation schedule and efficiently handle patient bookings.</p>
+                    <p><strong>How to Use:</strong> Click on 'Manage Appointments' to view upcoming appointments, patient details, and consultation types.</p>
+                </div>
+            </div>`;
+        }
+
+        // Navigation click handlers
+        navItems.forEach((item) => {
+          item.addEventListener("click", function (e) {
+            const page = this.getAttribute("data-page");
+            
+            // Allow direct navigation for Upload CT Scan
+            if (page === "upload") {
+              return true; // Let the default navigation happen
+            }
+            
+            e.preventDefault();
+            navItems.forEach((nav) => nav.classList.remove("active"));
+            this.classList.add("active");
+
+            if (page === "dashboard") {
+              loadDashboard();
+            }
+             else if (page === "reports") {
+              content.innerHTML =
+                "<h2>View Reports</h2><p>Your reports will be displayed here.</p>";
+            } else if (page === "indicator") {
+  content.innerHTML = `
+    <h2 class="early-heading">
+      <i class="fas fa-lungs"></i> Lung Cancer Early Indicator
+    </h2>
+
+    <div class="early-form-container">
+      <form id="early-form">
+
+        ${[
+          { label: "Gender", name: "gender", options: [["0", "Male"], ["1", "Female"]] },
+          { label: "Age", name: "age", type: "number" },
+          { label: "Smoking", name: "smoking", options: [["0", "No"], ["1", "Yes"]] },
+          { label: "Yellow Fingers", name: "yellow_fingers", options: [["0", "No"], ["1", "Yes"]] },
+          { label: "Chronic Disease", name: "chronic_disease", options: [["0", "No"], ["1", "Yes"]] },
+          { label: "Fatigue", name: "fatigue", options: [["0", "No"], ["1", "Yes"]] },
+          { label: "Wheezing", name: "wheezing", options: [["0", "No"], ["1", "Yes"]] },
+          { label: "Coughing", name: "coughing", options: [["0", "No"], ["1", "Yes"]] },
+          { label: "Shortness of Breath", name: "shortness_of_breath", options: [["0", "No"], ["1", "Yes"]] },
+          { label: "Swallowing Difficulty", name: "swallowing_difficulty", options: [["0", "No"], ["1", "Yes"]] },
+          { label: "Chest Pain", name: "chest_pain", options: [["0", "No"], ["1", "Yes"]] }
+        ].map(field => {
+          if (field.type === "number") {
+            return `
+              <div class="early-form-group">
+                <label class="early-label">${field.label}:</label>
+                <input type="number" name="${field.name}" required class="early-input">
+              </div>
+            `;
+          } else {
+            return `
+              <div class="early-form-group">
+                <label class="early-label">${field.label}:</label>
+                <select name="${field.name}" required class="early-input">
+                  <option value="" disabled selected>Select</option>
+                  ${field.options.map(([val, label]) =>
+                    `<option value="${val}">${label}</option>`
+                  ).join("")}
+                </select>
+              </div>
+            `;
+          }
+        }).join("")}
+
+        <input type="submit" value="Predict" class="early-submit">
+      </form>
+
+      <div class="early-result">
+        <h2 class="early-heading" id="prediction-result"> </h2>
+      </div>
+      <div class="early-recommendation" id="recommendation-text">
+        
+      </div>
+
+    </div>
+  `;
+
+  // Add event listener to the form after rendering
+  setTimeout(() => {
+    document.getElementById("early-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await response.json();
+
+        function typeText(text, elementId, prefix = "") {
+  const container = document.getElementById(elementId);
+  container.innerHTML = prefix;
+  let i = 0;
+  function type() {
+    if (i < text.length) {
+      container.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 25);
+    }
+  }
+  type();
+}
+
+if (data.message) {
+          typeText(data.message, "prediction-result", "Prediction Result: ");
+
+          if (data.explanation) {
+            const recommendationContainer = document.getElementById("recommendation-text");
+            recommendationContainer.innerHTML = `<strong>Recommended:</strong> ${data.explanation}`;
+          }
+        } else {
+          document.getElementById("prediction-result").textContent =
+            "❌ Something went wrong. Try again.";
+        }
+      } catch (err) {
+        document.getElementById("prediction-result").textContent =
+          "❌ Server error. Please try again later.";
+        console.error("Prediction error:", err);
+      }
+    });
+  }, 100);
+}
+    else if (page === "appointments") {
+              renderAppointments();
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
